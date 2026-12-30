@@ -1,0 +1,52 @@
+import base64
+import io
+
+from flask import Flask, jsonify, render_template, request
+from PIL import Image, ImageOps
+
+app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20 MB
+MAX_SIDE = 1280
+ALLOWED = {"JPEG", "PNG", "WEBP"}
+
+
+def load_image(data):
+    """Validate the bytes, fix rotation, convert to RGB and resize."""
+    img = Image.open(io.BytesIO(data))
+    if img.format not in ALLOWED:
+        raise TypeError("unsupported format")
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    img.thumbnail((MAX_SIDE, MAX_SIDE))
+    return img
+
+
+@app.get("/")
+def home():
+    return render_template("index.html")
+
+
+@app.post("/analyse")
+def analyse():
+    file = request.files.get("image")
+    if file is None:
+        return jsonify(error="bad_file"), 400
+    try:
+        img = load_image(file.read())
+    except TypeError:
+        return jsonify(error="bad_type"), 400
+    except Exception:
+        return jsonify(error="bad_file"), 400
+
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=90)
+    encoded = base64.b64encode(out.getvalue()).decode()
+    return jsonify(image="data:image/jpeg;base64," + encoded)
+
+
+@app.errorhandler(413)
+def too_large(_):
+    return jsonify(error="too_large"), 413
+
+
+if __name__ == "__main__":
+    app.run(debug=False)

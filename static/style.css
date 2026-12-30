@@ -1,0 +1,7 @@
+body { font-family: "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif; background: #f3f6f5;
+  color: #142b2a; max-width: 40rem; margin: 0 auto; padding: 1rem; line-height: 1.7; }
+[hidden] { display: none !important; }
+button { font: inherit; background: #0f5e59; color: #fff; border: 0; border-radius: 6px;
+  padding: .6rem 1.2rem; margin: .3rem .3rem .3rem 0; cursor: pointer; }
+video, img { display: block; width: 100%; margin-top: 1rem; }
+#message { color: #9b2c1f; font-weight: 600; }

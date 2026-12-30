@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ගණන් ඇස | எண்ணும் கண்</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <section id="start">
+    <h1>ගණන් ඇස<br>எண்ணும் கண்</h1>
+    <button data-lang="si">සිංහල</button>
+    <button data-lang="ta">தமிழ்</button>
+  </section>
+
+  <main id="main" hidden>
+    <h1 data-t="title"></h1>
+    <button id="change" data-t="change"></button>
+    <button id="openCamera" data-t="camera"></button>
+    <button id="chooseFile" data-t="upload"></button>
+    <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp" hidden>
+    <div id="cameraBox" hidden>
+      <video id="video" autoplay playsinline muted></video>
+      <button id="capture" data-t="capture"></button>
+    </div>
+    <p id="message" role="status"></p>
+    <img id="result" alt="" hidden>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
