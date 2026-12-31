@@ -4,6 +4,8 @@ import io
 from flask import Flask, jsonify, render_template, request
 from PIL import Image, ImageOps
 
+from detector import detect
+
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20 MB
 MAX_SIDE = 1280
@@ -37,10 +39,17 @@ def analyse():
     except Exception:
         return jsonify(error="bad_file"), 400
 
+    lang = "ta" if request.form.get("lang") == "ta" else "si"
+    try:
+        report = detect(img, lang)
+    except Exception:
+        app.logger.exception("detection failed")
+        return jsonify(error="server"), 500
+
     out = io.BytesIO()
     img.save(out, "JPEG", quality=90)
     encoded = base64.b64encode(out.getvalue()).decode()
-    return jsonify(image="data:image/jpeg;base64," + encoded)
+    return jsonify(image="data:image/jpeg;base64," + encoded, **report)
 
 
 @app.errorhandler(413)
