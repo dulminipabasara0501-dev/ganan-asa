@@ -43,6 +43,7 @@ function showReport(data) {
   const lines = [`${TEXT[lang].total}: ${data.total_objects}`,
     ...Object.entries(data.counts).map(([name, n]) => `${name}: ${n}`)];
   if (!data.total_objects) lines.push(TEXT[lang].none);
+  lines.push(...data.warnings.map(text => `⚠ ${text}`));
   $("report").replaceChildren(...lines.map(text => {
     const p = document.createElement("p");
     p.textContent = text;

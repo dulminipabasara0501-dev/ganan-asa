@@ -36,3 +36,4 @@ def save(img, report):
     img.save(RESULTS / f"{name}.jpg", quality=90)
     text = json.dumps(report, ensure_ascii=False, indent=2)
     (RESULTS / f"{name}.json").write_text(text, encoding="utf-8")
+    return name
