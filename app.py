@@ -5,6 +5,7 @@ from flask import Flask, jsonify, render_template, request
 from PIL import Image, ImageOps
 
 from detector import detect
+from output import draw, save
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20 MB
@@ -45,6 +46,10 @@ def analyse():
     except Exception:
         app.logger.exception("detection failed")
         return jsonify(error="server"), 500
+
+    report.update(warnings=[], duplicate_of=None)
+    img = draw(img, report["objects"], lang)
+    save(img, report)
 
     out = io.BytesIO()
     img.save(out, "JPEG", quality=90)
